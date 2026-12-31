@@ -19,6 +19,23 @@ We analyze 10 years (1 Jan 2016 – 31 Dec 2025) of daily trading data for 8 Ind
 * **Source:** Yahoo Finance via the `yfinance` Python package (public market data).
 * **Licence / Terms:** Publicly available financial data for educational analysis only (not investment advice).
 
+## Data Cleaning & Alignment
+| Cleaning Operation | Records Affected |
+|---|---:|
+| Original rows | 2,470 |
+| Duplicate rows removed | 0 |
+| Invalid dates and prices | 0 |
+| Missing Nifty dates removed | 6 |
+| Zero stock volumes converted to NaN | 10 |
+| Zero Nifty volumes retained | 28 |
+| Potential split-related jumps flagged | 2 |
+| **Final aligned rows** | **2,464** |
+
+All eight stocks were aligned with Nifty 50 (`^NSEI`)
+trading dates. Large price movements were flagged
+without applying split adjustments. Missing stock
+volumes are excluded from volume analysis.
+
 ## How to Run (Work in Progress)
 1. Install dependencies:
    ```bash
